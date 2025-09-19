@@ -1,0 +1,15 @@
+function howManyTimes(time1,time2){
+  let start = new Date(time1);
+  let end = new Date(time2);
+  let count = 0;
+  for (let i = new Date(start); i < end; i.setSeconds(i.getSeconds() + 1)) {
+    let hours = i.getHours();
+    const minutes = i.getMinutes();
+    const seconds = i.getSeconds();
+    if (minutes == 0 && seconds >= 0 && seconds < (hours % 12 == 0 ? 12 : hours % 12)) 
+      count++;
+    if (minutes === 30 && seconds === 0) 
+      count++;
+  }
+  return count;
+}
