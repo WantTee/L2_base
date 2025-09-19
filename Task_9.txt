@@ -1,0 +1,23 @@
+function solution(str){
+  let len = str.length;
+  let i = 0;
+  let arr = [];
+  let pair = '';
+  let pch = 0;
+  if(len%2!==0){
+    str+='_';
+    len++;
+  }
+  if(len%2==0){
+    for(;i<=len;i++){
+      if(pch==2){
+        arr.push(pair)
+        pair='';
+        pch=0;
+      }
+      pair +=str[i];
+      pch++;
+    }
+  }
+  return arr
+}
