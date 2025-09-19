@@ -1,0 +1,14 @@
+function expandedForm(num) {
+  let numStr = num.toString();
+  let len = numStr.length;
+  let mn = len-1;
+  let arr = [];
+  for(let i = 0;i<len;i++){
+    let numb = Number(numStr[i]) * Math.pow(10,mn);
+    mn--;
+    if(numb!==0){
+      arr.push(numb);
+    }
+  }
+  return arr.join(' + ');
+}
