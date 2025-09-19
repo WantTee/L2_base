@@ -1,0 +1,16 @@
+function longest(arr, n) {
+let lengths = [];
+for (let i = 0; i < arr.length; i++) {
+  lengths.push({ str: arr[i], len: arr[i].length, ind: i });
+}
+for (let i = 0; i < lengths.length - 1; i++) {
+  for (let j = i + 1; j < lengths.length; j++) {
+    if (lengths[j].len > lengths[i].len ||(lengths[j].len === lengths[i].len && lengths[j].ind < lengths[i].ind)) {
+      let temp = lengths[i];
+      lengths[i] = lengths[j];
+      lengths[j] = temp;
+    }
+  }
+}
+return lengths[n - 1].str;
+}
