@@ -1,0 +1,33 @@
+function whatCentury(year)
+{
+  let temp = Math.floor(year/100);
+  if(year%100>=1){
+      if(temp%100 >= 10 && temp%100 < 19){
+          return temp+1+'th';
+      }
+      else{
+    switch(temp%10){
+        case 0:
+          return temp+1+'st';
+        case 1:
+          return temp+1+'nd';
+        case 2:
+          return temp+1+'rd'
+        default:
+          return temp+1+'th'
+        }
+      }
+  }
+  else{
+    switch(temp%10){
+        case 1:
+          return temp+'st';
+        case 2:
+          return temp+'nd';
+        case 3:
+          return temp+'rd'
+        default:
+          return temp+'th'
+        }
+  }
+}
