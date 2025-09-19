@@ -1,0 +1,25 @@
+function hasTwoCubeSums(n) {
+  let Pairs = [];
+  let lim = Math.cbrt(n);
+
+  for (let a = 1; a <= lim; a++) {
+    for (let b = a + 1; b <= lim; b++) {
+      const sum = a ** 3 + b ** 3;
+      if (sum === n) {
+        Pairs.push([a, b]);
+      }
+    }
+  }
+  for (let i = 0; i < Pairs.length; i++) {
+    for (let j = i + 1; j < Pairs.length; j++) {
+      const [a, b] = Pairs[i];
+      const [c, d] = Pairs[j];
+      const result = new Set([a, b, c, d]);
+      if (result.size === 4) {
+        return true;
+      }
+    }
+  }
+
+  return false;
+}
