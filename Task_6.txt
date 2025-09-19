@@ -1,0 +1,22 @@
+function toWeirdCase(string) {
+  let result = '';
+  let start = true;
+  let indexIn = 0;
+  for (let i = 0; i < string.length; i++) {
+    let ch = string[i];
+    if (ch === ' ') {
+      result += ' ';
+      start = true;
+      indexIn = 0;
+    } else {
+      if (indexIn % 2 === 0) {
+        result += ch.toUpperCase();
+      } else {
+        result += ch.toLowerCase();
+      }
+      indexIn++;
+      wordStart = false;
+    }
+  }
+  return result;
+}
