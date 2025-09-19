@@ -1,0 +1,9 @@
+function createPhoneNumber(numbers){
+  let num = '('
+  for(let i = 0;i<=9;i++){
+    num+=numbers[i];
+    if(i==2){ num+=') ';}
+    else if(i==5){num +='-';}
+  }
+  return num;
+}
