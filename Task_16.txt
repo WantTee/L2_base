@@ -1,0 +1,44 @@
+Array.prototype.square=function(){
+  let squarray = [];
+  for(let i = 0; i<this.length;i++){
+    squarray.push(this[i]*this[i]);
+  }
+  return squarray;
+}
+Array.prototype.cube=function(){
+  let cubearray = [];
+  for(let i = 0; i<this.length;i++){
+    cubearray.push(this[i]*this[i]*this[i]);
+  }
+  return cubearray;
+}
+Array.prototype.sum=function(){
+  let sum = 0;
+  for(let i =0;i<this.length;i++){
+    sum += this[i];
+  }
+  return sum;
+}
+Array.prototype.average=function(){
+  let sum = 0;
+  for(let i =0;i<this.length;i++){
+    sum += this[i];
+  }
+  return sum/this.length;
+}
+Array.prototype.even=function(){
+  let evenarray =[];
+  for(let i =0;i<this.length;i++){
+    if(this[i]%2==0){
+      evenarray.push(this[i]);}
+    }
+  return evenarray
+  }
+Array.prototype.odd=function(){
+  let oddarray =[];
+  for(let i=0;i<this.length;i++){
+    if(this[i]%2!==0){
+      oddarray.push(this[i]);}
+    }
+  return oddarray;
+  }
